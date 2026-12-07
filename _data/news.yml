@@ -9,11 +9,11 @@
 - date: Jun. 2026
   text: "*Toward End-to-End ML Support on Vortex* was presented at the OSCAR workshop @ ISCA 2026."
 
-- date: "2026"
-  text: First-author paper **FastTrackGPU** published in *IEEE Computer Architecture Letters*.
-
 - date: Jan. 2026
   text: "**Inside VOLT**, an open-source GPU compiler, was presented at **CC 2026** in Sydney."
+
+- date: Jan. 2026
+  text: First-author paper **FastTrackGPU** published in [*IEEE Computer Architecture Letters*](https://ieeexplore.ieee.org/document/11455917).
 
 - date: Sep. 2025
   text: Joined **AMD Research** (RAD, A2E Team) as a Ph.D. Research Associate through Dec. 2025.

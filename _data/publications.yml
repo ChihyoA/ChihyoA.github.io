@@ -27,7 +27,7 @@
   area: systems
   links:
     - name: Paper
-      url: https://doi.org/10.1109/LCA.2026.3677349
+      url: https://ieeexplore.ieee.org/document/11455917
 
 - title: "Inside VOLT: Designing an Open-Source GPU Compiler"
   authors: S. Jeong, C. Ahn, H. Pu, J. Zhao, H. Kim, B. Tine
@@ -38,7 +38,7 @@
   area: systems
   links:
     - name: Paper
-      url: https://doi.org/10.1145/3771775.3786275
+      url: https://dl.acm.org/doi/10.1145/3771775.3786275
     - name: arXiv
       url: https://arxiv.org/abs/2511.13751
 
@@ -62,7 +62,7 @@
   area: systems
   links:
     - name: Paper
-      url: https://doi.org/10.1109/FCCM62733.2025.00049
+      url: https://ieeexplore.ieee.org/document/11008973
 
 - title: "SparseWeaver: Converting Sparse Operations as Dense Operations on GPUs for Graph Workloads"
   authors: S. Jeong, L. P. Cooper, J. M. Lee, H. Choi, N. Parnenzini, C. Ahn, Y. Lee, H. Kim, H. Kim
@@ -73,7 +73,7 @@
   area: systems
   links:
     - name: Paper
-      url: https://doi.org/10.1109/HPCA61900.2025.00108
+      url: https://ieeexplore.ieee.org/document/10946718
 
 - title: "Hardware vs. Software Implementation of Warp-Level Features in Vortex RISC-V GPU"
   authors: H. Pu, R. Ravi, S. Jeong, U. Subramanya, E. Chung, J. Zhao, C. Ahn, H. Kim
@@ -95,7 +95,7 @@
   area: systems
   links:
     - name: Paper
-      url: https://doi.org/10.1109/IPDPSW63119.2024.00123
+      url: https://ieeexplore.ieee.org/document/10596521
 
 - title: "SpecRelay: Amortize or Avoid the Round Trip in Edge-Cloud Speculative Decoding"
   authors: J. Jain, C. Ahn, Y. Liu, C. Chen, D. N. M. Hoang, A. K. Jaiswal, F. Ilhan, H.-B. Kim, L. Hannah, R. Dixit, M. Cho, Y. C. Lin, H. Kim
