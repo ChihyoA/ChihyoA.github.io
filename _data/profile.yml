@@ -45,8 +45,8 @@ links:
 # Shown as chips on the homepage and as "Research Interests" in the CV.
 interests:
   - Front-end Compilers
-  - Open-Source GPU Architecture
-  - ML Systems for Edge Devices
+  - Software Stacks for Open-Source GPUs
+  - Efficient LLM Inference on Edge Devices
   - Hardware-Software Co-optimization
 
 # Short bio for the homepage (Markdown). Keep it high-level; details live in the sections below.
@@ -54,9 +54,9 @@ bio: |
   I am a Ph.D. student in Electrical and Computer Engineering at Georgia Tech, advised by
   [Prof. Hyesoon Kim](https://faculty.cc.gatech.edu/~hyesoon/) in the [HPArch Lab](https://hparch.gatech.edu/).
   My research spans the hardware–software stack, centered on **front-end compilers**,
-  **open-source GPU architectures**, and **ML systems for edge devices**. I am interested in how compilers
-  and system software can make emerging and resource-constrained hardware — from open GPUs to edge–cloud
-  LLM inference — both efficient and easy to program.
+  **software stacks for open-source GPUs**, and **efficient LLM inference on edge devices**. I am interested
+  in how compilers and system software can make emerging and resource-constrained hardware — from
+  open-source GPUs to edge devices running LLMs — fast and easy to program.
 
   I have also been a research intern at AMD Research, Lawrence Livermore National Laboratory,
   and the Samsung Austin Research Center.
