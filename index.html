@@ -76,7 +76,6 @@ layout: default
 
 <section id="experience">
   <h2 class="section-title">Experience</h2>
-  <h3 class="subhead">Industry &amp; National Lab</h3>
   {%- for e in site.data.experience.industry %}
   <article class="entry">
     <div class="entry__head">
@@ -92,80 +91,20 @@ layout: default
     {%- endif %}
   </article>
   {%- endfor %}
-
-  <h3 class="subhead">Research</h3>
-  <ul class="rows">
-    {%- for e in site.data.experience.research %}
-    <li class="row">
-      <div class="row__main"><strong>{{ e.org }}</strong><span class="row__detail">{{ e.role }}{% if e.advisor %} · Advisor: {{ e.advisor }}{% endif %}</span></div>
-      <div class="row__aside">{{ e.dates }}</div>
-    </li>
-    {%- endfor %}
-  </ul>
 </section>
 
 <section id="education">
   <h2 class="section-title">Education</h2>
   <ul class="rows">
-    {%- for e in site.data.education %}
+    {%- for e in site.data.education %}{% if e.web == false %}{% continue %}{% endif %}
     <li class="row">
       <div class="row__main"><strong>{{ e.school }}</strong>
-        <span class="row__detail">{{ e.degree }}{% if e.distinction %} · {{ e.distinction }}{% endif %}{% if e.gpa %} · GPA {{ e.gpa }}{% endif %}{% for h in e.highlights %} · {{ h }}{% endfor %}</span></div>
-      <div class="row__aside">{{ e.dates }}<span class="row__detail">{{ e.location }}</span></div>
+        <span class="row__detail">{{ e.degree }}{% if e.distinction %} · {{ e.distinction }}{% endif %}</span></div>
+      <div class="row__aside">{{ e.dates }}</div>
     </li>
     {%- endfor %}
   </ul>
-</section>
-
-<section id="talks">
-  <h2 class="section-title">Talks &amp; Presentations</h2>
-  <ul class="rows">
-    {%- for t in site.data.talks %}
-    {%- assign authors = t.authors %}
-    {%- for n in p.author_names %}
-      {%- capture strong %}<span class="me">{{ n }}</span>{% endcapture %}
-      {%- assign authors = authors | replace: n, strong %}
-    {%- endfor %}
-    <li class="row">
-      <div class="row__main"><strong>{{ t.title }}</strong><span class="row__detail">{{ authors }}</span><span class="row__detail">{{ t.event }}, {{ t.place }}</span></div>
-      <div class="row__aside">{{ t.year }}</div>
-    </li>
-    {%- endfor %}
-  </ul>
-</section>
-
-<section id="service">
-  <h2 class="section-title">Service</h2>
-  <ul class="rows">
-    {%- for s in site.data.service %}
-    <li class="row">
-      <div class="row__main"><strong>{{ s.role }}</strong>, {% if s.url %}<a href="{{ s.url }}">{{ s.event }}</a>{% else %}{{ s.event }}{% endif %}</div>
-      <div class="row__aside">{{ s.place }}</div>
-    </li>
-    {%- endfor %}
-  </ul>
-</section>
-
-<section id="teaching">
-  <h2 class="section-title">Teaching</h2>
-  <ul class="rows">
-    {%- for t in site.data.teaching %}
-    <li class="row">
-      <div class="row__main"><strong>{{ t.course }}</strong><span class="row__detail">{{ t.role }}, {{ t.school }}</span></div>
-      <div class="row__aside">{{ t.term }}</div>
-    </li>
-    {%- endfor %}
-  </ul>
-</section>
-
-<section id="honors">
-  <h2 class="section-title">Honors &amp; Awards</h2>
-  <ul class="rows">
-    {%- for h in site.data.honors %}{% if h.web == false %}{% continue %}{% endif %}
-    <li class="row">
-      <div class="row__main"><strong>{{ h.name }}</strong><span class="row__detail">{{ h.detail }}</span></div>
-      <div class="row__aside">{{ h.when }}</div>
-    </li>
-    {%- endfor %}
-  </ul>
+  {%- for l in p.links %}{% if l.icon == "cv" and l.url %}
+  <p class="more">Honors, talks, teaching, and service are listed in the <a href="{{ l.url }}">full CV</a>.</p>
+  {%- endif %}{% endfor %}
 </section>

@@ -167,7 +167,7 @@ section { padding: 26px 0; scroll-margin-top: 64px; }
 
 /* ---------- Experience ---------- */
 .entry { padding: 14px 0; border-top: 1px solid var(--line); }
-.subhead + .entry { border-top: 0; }
+.subhead + .entry, .section-title + .entry { border-top: 0; }
 .entry__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .entry__head--sub { margin-top: 1px; }
 .entry__title { margin: 0; font-size: 1rem; font-weight: 650; }
@@ -223,3 +223,4 @@ section { padding: 26px 0; scroll-margin-top: 64px; }
 }
 
 .entry__summary { margin-top: 6px; font-size: 15px; color: var(--text); }
+.more { margin-top: 14px; color: var(--muted); font-size: 14.5px; }
