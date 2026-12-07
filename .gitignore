@@ -5,3 +5,5 @@ _site/
 .DS_Store
 Gemfile.lock
 vendor/
+cv/private.yml
+cv/*_private.pdf

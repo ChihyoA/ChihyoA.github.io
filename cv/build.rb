@@ -1,8 +1,12 @@
 #!/usr/bin/env ruby
 # Builds the CV from the same data as the homepage.
 #
-#   ruby cv/build.rb          # _data/*.yml + cv/cv.tex.erb  ->  cv/main.tex
-#   ruby cv/build.rb --pdf    # ... and compile it into assets/CV_Chihyo_Ahn.pdf
+#   ruby cv/build.rb                  # _data/*.yml + cv/cv.tex.erb  ->  cv/main.tex
+#   ruby cv/build.rb --pdf            # ... and compile it into assets/CV_Chihyo_Ahn.pdf (public)
+#   ruby cv/build.rb --pdf --private  # application copy -> cv/CV_Chihyo_Ahn_private.pdf
+#
+# --private merges cv/private.yml (git-ignored; e.g. `phone: ...`) into the profile, so personal
+# details never reach the public repo or the website. The public cv/main.tex is left untouched.
 #
 # Compiling uses `tectonic` (or $TECTONIC); falls back to latexmk -pdf if tectonic is missing.
 # Ruby standard library only (works with the macOS system Ruby 2.6 and on GitHub Actions).
@@ -16,6 +20,8 @@ ROOT     = File.expand_path('..', __dir__)
 TEMPLATE = File.join(ROOT, 'cv', 'cv.tex.erb')
 TEX_OUT  = File.join(ROOT, 'cv', 'main.tex')
 PDF_OUT  = File.join(ROOT, 'assets', 'CV_Chihyo_Ahn.pdf')
+PRIVATE_YML = File.join(ROOT, 'cv', 'private.yml')
+PRIVATE_PDF = File.join(ROOT, 'cv', 'CV_Chihyo_Ahn_private.pdf')
 
 class CV
   SPECIAL = {
@@ -153,21 +159,39 @@ class CV
   end
 end
 
+def compile(tex_path, pdf_out)
+  Dir.mktmpdir do |dir|
+    tectonic = ENV['TECTONIC'] || 'tectonic'
+    ok = system(tectonic, '-X', 'compile', '--outdir', dir, tex_path, out: File::NULL) ||
+         system('latexmk', '-pdf', '-interaction=nonstopmode', "-outdir=#{dir}", tex_path, out: File::NULL)
+    pdf = File.join(dir, File.basename(tex_path, '.tex') + '.pdf')
+    abort 'error: LaTeX compilation failed' unless ok && File.exist?(pdf)
+    FileUtils.cp(pdf, pdf_out)
+    puts "wrote #{pdf_out.sub(ROOT + '/', '')}"
+  end
+end
+
 data = Dir[File.join(ROOT, '_data', '*.yml')].map { |f| [File.basename(f, '.yml'), YAML.load_file(f)] }.to_h
+private_build = ARGV.include?('--private')
+
+if private_build
+  abort "error: #{PRIVATE_YML.sub(ROOT + '/', '')} not found (e.g. put `phone: +1 ...` in it)" unless File.exist?(PRIVATE_YML)
+  data['profile'] = data['profile'].merge(YAML.load_file(PRIVATE_YML) || {})
+end
+
 cv = CV.new(data)
 tex = cv.render(File.read(TEMPLATE))
 cv.warnings.uniq.each { |w| warn "warning: #{w} (may not render; add it to CV::UNICODE)" }
-File.write(TEX_OUT, tex)
-puts "wrote #{TEX_OUT.sub(ROOT + '/', '')}"
 
-if ARGV.include?('--pdf')
+if private_build
+  # Compile from a temp copy next to the template so nothing private lands in tracked files.
   Dir.mktmpdir do |dir|
-    tectonic = ENV['TECTONIC'] || 'tectonic'
-    ok = system(tectonic, '-X', 'compile', '--outdir', dir, TEX_OUT, out: File::NULL) ||
-         system('latexmk', '-pdf', '-interaction=nonstopmode', "-outdir=#{dir}", TEX_OUT, out: File::NULL)
-    pdf = File.join(dir, 'main.pdf')
-    abort 'error: LaTeX compilation failed' unless ok && File.exist?(pdf)
-    FileUtils.cp(pdf, PDF_OUT)
-    puts "wrote #{PDF_OUT.sub(ROOT + '/', '')}"
+    tex_path = File.join(dir, 'main.tex')
+    File.write(tex_path, tex)
+    compile(tex_path, PRIVATE_PDF)
   end
+else
+  File.write(TEX_OUT, tex)
+  puts "wrote #{TEX_OUT.sub(ROOT + '/', '')}"
+  compile(TEX_OUT, PDF_OUT) if ARGV.include?('--pdf')
 end

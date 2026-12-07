@@ -11,9 +11,9 @@ advisor: Prof. Hyesoon Kim
 advisor_url: https://faculty.cc.gatech.edu/~hyesoon/
 location: Atlanta, GA
 
-# Contact line at the top of the CV (the phone number appears only in the CV PDF).
+# Contact line at the top of the CV. Keep personal details (e.g. phone) out of this public file:
+# put them in cv/private.yml (git-ignored) and build an application copy with --private.
 email: ahnch@gatech.edu
-phone: +1 (734) 882-8935
 website: chihyoa.github.io
 
 # How my name appears in author lists (these get highlighted).

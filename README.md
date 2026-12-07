@@ -31,7 +31,10 @@ Adding a paper = copy a block in `publications.yml`, edit it, push. Your name is
 ```sh
 ruby cv/build.rb          # regenerate cv/main.tex
 ruby cv/build.rb --pdf    # ... and compile assets/CV_Chihyo_Ahn.pdf (needs `tectonic` or latexmk)
+ruby cv/build.rb --pdf --private   # application copy with cv/private.yml (e.g. phone) -> cv/CV_Chihyo_Ahn_private.pdf
 ```
+
+`cv/private.yml` and the private PDF are git-ignored, so they never reach GitHub or the website.
 
 `cv/cv.tex.erb` is the LaTeX layout (RenderCV-style); `cv/build.rb` fills it from `_data/`.
 Only the Ruby standard library is used.
