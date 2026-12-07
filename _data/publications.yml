@@ -1,0 +1,164 @@
+# Newest first. Fields:
+#   title, authors, venue (short badge), venue_full, year
+#   type:  conference | journal | workshop | preprint
+#   area:  systems (main list) | earlier (optoelectronics / materials work)
+#   note:  optional small note (e.g. "* equal contribution")
+#   links: list of {name, url} — e.g. Paper, arXiv, PDF, Code, Slides ("Paper" shows as [pdf] in the CV)
+# Used by both the homepage and the CV; the CV groups by `type`, the homepage by `area`.
+
+- title: "CuLifter: Lifting GPU Binaries to Typed IR"
+  authors: J. Zhao*, H. Pu*, S. Jeong, C. Ahn, H. Kim
+  venue: MICRO 2026
+  venue_full: IEEE/ACM International Symposium on Microarchitecture (MICRO)
+  year: 2026
+  type: conference
+  area: systems
+  note: "* equal contribution"
+  links:
+    - name: arXiv
+      url: https://arxiv.org/abs/2604.27486
+
+- title: "FastTrackGPU: Static-Analysis–Guided Analytical Modeling for Softcore GPUs"
+  authors: C. Ahn, S. Jeong, L. P. Cooper, R. Han, H. Pu, N. Parnenzini, J. Zhao, B. Tine, H. Kim
+  venue: IEEE CAL 2026
+  venue_full: IEEE Computer Architecture Letters (CAL), vol. 25, no. 1
+  year: 2026
+  type: journal
+  area: systems
+  links:
+    - name: Paper
+      url: https://doi.org/10.1109/LCA.2026.3677349
+
+- title: "Inside VOLT: Designing an Open-Source GPU Compiler"
+  authors: S. Jeong, C. Ahn, H. Pu, J. Zhao, H. Kim, B. Tine
+  venue: CC 2026
+  venue_full: ACM SIGPLAN International Conference on Compiler Construction (CC)
+  year: 2026
+  type: conference
+  area: systems
+  links:
+    - name: Paper
+      url: https://doi.org/10.1145/3771775.3786275
+    - name: arXiv
+      url: https://arxiv.org/abs/2511.13751
+
+- title: "Toward End-to-End ML Support on Vortex"
+  authors: S. Jeong, C. Ahn, S. H. R. Bheemreddy, L. Cooper, K. Gandhi, C. Park, V. Pham, H. Pu, S. Singh, M. Tandon, J. Zhao, H. Kim
+  venue: OSCAR 2026
+  venue_full: Workshop on Open-Source Computer Architecture Research (OSCAR), co-located with ISCA
+  year: 2026
+  type: workshop
+  area: systems
+  links:
+    - name: Program
+      url: https://oscar-workshop.github.io/Program_2026.html
+
+- title: "SoftCUDA: Running CUDA on Softcore GPU"
+  authors: C. Ahn, R. Han, U. Subramanya, J. Zhao, B. Tine, H. Kim
+  venue: FCCM 2025
+  venue_full: IEEE International Symposium on Field-Programmable Custom Computing Machines (FCCM)
+  year: 2025
+  type: conference
+  area: systems
+  links:
+    - name: Paper
+      url: https://doi.org/10.1109/FCCM62733.2025.00049
+
+- title: "SparseWeaver: Converting Sparse Operations as Dense Operations on GPUs for Graph Workloads"
+  authors: S. Jeong, L. P. Cooper, J. M. Lee, H. Choi, N. Parnenzini, C. Ahn, Y. Lee, H. Kim, H. Kim
+  venue: HPCA 2025
+  venue_full: IEEE International Symposium on High-Performance Computer Architecture (HPCA)
+  year: 2025
+  type: conference
+  area: systems
+  links:
+    - name: Paper
+      url: https://doi.org/10.1109/HPCA61900.2025.00108
+
+- title: "Hardware vs. Software Implementation of Warp-Level Features in Vortex RISC-V GPU"
+  authors: H. Pu, R. Ravi, S. Jeong, U. Subramanya, E. Chung, J. Zhao, C. Ahn, H. Kim
+  venue: DATE-W 2025
+  venue_full: DATE Workshop on Open Source Solutions for Massively Parallel Integrated Circuits (OSSMPIC)
+  year: 2025
+  type: workshop
+  area: systems
+  links:
+    - name: arXiv
+      url: https://arxiv.org/abs/2505.03102
+
+- title: "Comparative Analysis of Executing GPU Applications on FPGA: HLS vs. Soft GPU Approaches"
+  authors: C. Ahn, S. Jeong, L. P. Cooper, N. Parnenzini, H. Kim
+  venue: IPDPSW 2024
+  venue_full: IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW), CGRA4HPC
+  year: 2024
+  type: workshop
+  area: systems
+  links:
+    - name: Paper
+      url: https://doi.org/10.1109/IPDPSW63119.2024.00123
+
+- title: "SpecRelay: Amortize or Avoid the Round Trip in Edge-Cloud Speculative Decoding"
+  authors: J. Jain, C. Ahn, Y. Liu, C. Chen, D. N. M. Hoang, A. K. Jaiswal, F. Ilhan, H.-B. Kim, L. Hannah, R. Dixit, M. Cho, Y. C. Lin, H. Kim
+  venue: arXiv 2026
+  venue_full: arXiv preprint
+  year: 2026
+  type: preprint
+  area: systems
+  links:
+    - name: arXiv
+      url: https://arxiv.org/abs/2611.18963
+
+- title: "VortexSynth: Profile-guided Benchmark Reconstruction for GPU Architecture Research"
+  authors: H. Pu, C. Park, C. Ahn, R. Hadidi, H. Kim
+  venue: arXiv 2026
+  venue_full: arXiv preprint
+  year: 2026
+  type: preprint
+  area: systems
+  links:
+    - name: arXiv
+      url: https://arxiv.org/abs/2610.12661
+
+- title: "Controlling defect formation of nanoscale AlN: Toward efficient current conduction of ultrawide-bandgap semiconductors"
+  authors: Y. Wu, D. A. Laleyan, Z. Deng, C. Ahn, A. F. Aiello, A. Pandey, X. Liu, P. Wang, K. Sun, E. Ahmadi, Y. Sun, M. Kira, P. K. Bhattacharya, E. Kioupakis, Z. Mi
+  venue: AEM 2020
+  venue_full: Advanced Electronic Materials 6(9), 2000337
+  year: 2020
+  type: journal
+  area: earlier
+  links:
+    - name: Paper
+      url: https://doi.org/10.1002/aelm.202000337
+
+- title: "Monolayer GaN excitonic deep ultraviolet light emitting diodes"
+  authors: Y. Wu, X. Liu, P. Wang, D. A. Laleyan, K. Sun, Y. Sun, C. Ahn, M. Kira, E. Kioupakis, Z. Mi
+  venue: APL 2020
+  venue_full: Applied Physics Letters 116(1), 013101
+  year: 2020
+  type: journal
+  area: earlier
+  links:
+    - name: Paper
+      url: https://doi.org/10.1063/1.5124828
+
+- title: "Particle size dependence of electro-optical switching in ZrP nano colloid"
+  authors: C. H. Ahn, A. R. Masud, S. H. Hong, T. Z. Shen, J. K. Song
+  venue: Liq. Cryst. 2019
+  venue_full: Liquid Crystals 46(2), 159–165
+  year: 2019
+  type: journal
+  area: earlier
+  links:
+    - name: Paper
+      url: https://doi.org/10.1080/02678292.2018.1480806
+
+- title: "Electrical switching of birefringence in zirconium phosphate colloids with various solvents"
+  authors: A. R. Masud, S. H. Hong, T. Z. Shen, C. H. Ahn, J. K. Song
+  venue: Opt. Express 2018
+  venue_full: Optics Express 26(1), 173–178
+  year: 2018
+  type: journal
+  area: earlier
+  links:
+    - name: Paper
+      url: https://doi.org/10.1364/OE.26.000173

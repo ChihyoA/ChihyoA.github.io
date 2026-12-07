@@ -1,0 +1,7 @@
+# Optional "News" section — it only appears once this list has entries.
+# Newest first; `text` may use Markdown. Example:
+#
+# - date: Jan. 2026
+#   text: Presented **Inside VOLT** at CC 2026.
+
+[]

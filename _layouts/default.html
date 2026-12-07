@@ -1,41 +1,69 @@
----
----
-
+{%- assign p = site.data.profile -%}
+{%- capture full_name %}{{ p.name }}{% if p.nickname %} ({{ p.nickname }}){% endif %}{% endcapture -%}
+{%- if page.title -%}
+  {%- capture page_title %}{{ page.title }} · {{ p.name }}{% endcapture -%}
+{%- else -%}
+  {%- capture page_title %}{{ full_name }} · {{ p.position }}, {{ p.university }}{% endcapture -%}
+{%- endif -%}
 <!doctype html>
-<!--
-  Minimal Mistakes Jekyll Theme 4.24.0 by Michael Rose
-  Copyright 2013-2020 Michael Rose - mademistakes.com | @mmistakes
-  Free for personal and commercial use under the MIT license
-  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
--->
-<html lang="{{ site.locale | slice: 0,2 | default: "en" }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
-    {% include_cached skip-links.html %}
-    {% include_cached masthead.html %}
-
-    <div class="initial-content">
-      {{ content }}
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <meta name="author" content="{{ p.name }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url | default: '/' | replace: 'index.html', '' }}">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ full_name }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:url" content="{{ site.url }}/">
+  <meta property="og:image" content="{{ site.url }}{{ p.photo }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ p.name | jsonify }},
+    {%- assign surname = p.name | split: " " | last %}
+    "alternateName": {{ p.nickname | append: " " | append: surname | jsonify }},
+    "jobTitle": {{ p.position | jsonify }},
+    "affiliation": { "@type": "CollegeOrUniversity", "name": {{ p.university | jsonify }} },
+    "url": {{ site.url | jsonify }},
+    "image": {{ site.url | append: p.photo | jsonify }},
+    "sameAs": [{% assign first = true %}{% for l in p.links %}{% if l.url and l.url contains "https://" %}{% unless first %}, {% endunless %}{{ l.url | jsonify }}{% assign first = false %}{% endif %}{% endfor %}]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="/">{{ p.name }}</a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="/#about">About</a>
+        {%- if site.data.news.size > 0 %}<a href="/#news">News</a>{% endif %}
+        <a href="/#publications">Publications</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#education">Education</a>
+        <a href="/#honors">Honors</a>
+        {%- for l in p.links %}{% if l.icon == "cv" and l.url %}<a class="nav__cv" href="{{ l.url }}">CV</a>{% endif %}{% endfor %}
+      </nav>
     </div>
+  </header>
 
-    {% if site.search == true %}
-      <div class="search-content">
-        {% include_cached search/search_form.html %}
-      </div>
-    {% endif %}
+  <main id="main" class="container">
+{{ content }}
+  </main>
 
-    <div id="footer" class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include_cached footer.html %}
-      </footer>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© {{ site.time | date: "%Y" }} {{ p.name }}</span>
+      <span>Last updated {{ site.time | date: "%B %Y" }}</span>
     </div>
-
-    {% include scripts.html %}
-
-  </body>
+  </footer>
+</body>
 </html>

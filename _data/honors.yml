@@ -1,0 +1,37 @@
+# Used by the CV (all entries) and the homepage (entries without `web: false`).
+
+- name: Kwanjung Overseas External Scholarship
+  detail: $25,000/year towards Ph.D. Degree, Kwanjung Educational Foundation
+  when: 4 years
+
+- name: University of Michigan Program Entry Award
+  detail: Full Academic Graduate Scholarship, University of Michigan, Ann Arbor
+  when: 2 years
+
+- name: National Scholarship for Science and Engineering
+  detail: Full Academic Undergraduate Scholarship, Korea Student Aid Foundation
+  when: 8 terms
+
+- name: Prize in Graduation Thesis Competition
+  detail: 2nd place, Sungkyunkwan University
+  when: "2018"
+  web: false
+
+- name: Graduation Award
+  detail: Graduated first in class, Sungkyunkwan University
+  when: "2018"
+
+- name: Dean's List
+  detail: Sungkyunkwan University
+  when: 5 terms
+  web: false
+
+- name: Academic Excellence Prize ($1,000)
+  detail: First-ranked student in the engineering department, Sungkyunkwan University
+  when: "2012"
+  web: false
+
+- name: Internship Program Scholarship ($500)
+  detail: Leaders in Industry-University Cooperation, Sungkyunkwan University
+  when: "2015"
+  web: false

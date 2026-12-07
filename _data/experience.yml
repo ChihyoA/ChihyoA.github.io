@@ -1,0 +1,112 @@
+# Used by the homepage and the CV. Newest first.
+#   details: full bullets — CV only. An item can be plain text, or {text, sub: [...]} for nested bullets.
+#   summary: optional one-liner shown on the homepage.
+#   Groups: industry → CV "Work Experiences"; research → CV "Research Experiences";
+#           extracurricular → CV only.
+
+industry:
+  - org: AMD
+    unit: Research and Advanced Development (RAD, A2E Team)
+    role: Research Associate (Ph.D.)
+    location: Santa Clara, CA
+    dates: Sep. 2025 – Dec. 2025
+    summary: GPU concurrency analysis across multiple backends.
+    details:
+      - Built infrastructure for comparative analysis of GPU concurrency on multiple backends.
+      - Proposed recommendations for more efficient concurrent execution.
+
+  - org: Lawrence Livermore National Laboratory
+    unit: Center for Applied Scientific Computing
+    role: Computing Graduate Student Intern
+    location: Livermore, CA
+    dates: May 2024 – Aug. 2024
+    summary: Sparsification and quantization of object detection models for edge devices.
+    details:
+      - Sparsification and quantization of object detection models for edge devices.
+
+  - org: Samsung Austin Research Center
+    unit: Compiler Team
+    role: Research and Development Intern
+    location: Austin, TX
+    dates: May 2023 – Aug. 2023
+    summary: GPU compiler checks and optimizations for control flow and thread masks.
+    details:
+      - Developed a checker for invalid control flow during derivative calculation on GPUs.
+      - Designed an optimizer for redundant thread-mask update instructions.
+
+research:
+  - org: HPArch Lab, Georgia Institute of Technology
+    role: Graduate Research Assistant
+    advisor: Professor Hyesoon Kim
+    location: Atlanta, GA
+    dates: Nov. 2021 – Present
+    details:
+      - text: "Expanding the software stack:"
+        sub:
+          - Proposed and validated an application-aware analytical auto-tuning model spanning HW/SW to optimize configurable RISC-V GPGPU configurations across diverse workloads.
+          - Extended CUDA (and Triton) frontend support for soft-GPU systems by developing a Host/Device LLVM IR translation pipeline; demonstrated end-to-end CUDA execution through FPGA synthesis and on-board evaluation.
+          - Conducted comparative analysis between HLS-based accelerators and soft-GPU designs by running representative GPGPU workloads on FPGA and analyzing performance/resource trade-offs.
+          - Improved performance on NVIDIA GPUs by automatically applying multi-stream concurrency to underutilized, warp-quantized kernels (CUDA backend), increasing overall throughput and overlap.
+
+  - org: Solid State Electronics Lab, University of Michigan
+    role: Research Intern
+    advisor: Professor Robert Dick
+    location: Ann Arbor, MI
+    dates: May 2020 – Apr. 2021
+    details:
+      - Addressed memory-hard problems involving unpredictable communication between processing elements and memory.
+      - Utilized PyMeep FDTD simulations to design free-space demultiplexers with superimposed Bragg gratings.
+      - Designed a multi-channel demultiplexer using FDFD/FDTD inverse design techniques, creating a fabricable free-space structure demultiplexer for use in global communication network architectures.
+
+  - org: Quantum Science Theory Lab, University of Michigan
+    role: Graduate Student Research Assistant
+    advisor: Professor Mackillo Kira
+    location: Ann Arbor, MI
+    dates: Sep. 2018 – Apr. 2020
+    details:
+      - Worked on Fortran-based programs to compute the dynamics of microscopic material quantities using Semiconductor Bloch Equations (SBEs).
+      - Investigated full doublet contribution (scattering matrix) and excitation-induced dephasing models in SBEs to efficiently describe realistic quantum systems.
+
+  - org: Nanofabrication Lab, University of Michigan
+    role: Graduate Student Research Assistant
+    advisor: Professor Zetian Mi
+    location: Ann Arbor, MI
+    dates: Sep. 2018 – Apr. 2020
+    details:
+      - Optimized nanowire and epilayer growth using Molecular Beam Epitaxy (MBE) for optoelectronic devices.
+      - Characterized optoelectronic properties of spontaneous nanowires embedded with GaN monolayers for deep-UV LEDs grown in MBE systems.
+      - Studied selective area growth for LEDs and laser devices with higher efficiency and selectivity using E-Beam lithography and MBE.
+
+  - org: Display Devices and Materials Lab, Sungkyunkwan University
+    role: Research Intern
+    advisor: Professor Jangkun Song
+    location: Suwon, Korea
+    dates: Sep. 2016 – Aug. 2018
+    details:
+      - Conducted experiments measuring the Kerr effect in 2D materials with high Kerr coefficients for optical applications.
+      - Characterized optical properties of α-ZrP by synthesizing, exfoliating, and measuring under various conditions for future birefringence-based displays.
+
+extracurricular:
+  - org: Gaya Global, Trade Company
+    role: Research and Development Intern
+    location: Seoul, Korea
+    dates: Jun. 2015 – Aug. 2015
+    details:
+      - Developed prototypes for calculating total revenue and expenses.
+      - Designed automated system for documenting invoices and packing lists.
+      - Dealt with technical and communication issues.
+
+  - org: Sullivan Center for the Blind
+    role: Volunteer
+    location: Seoul, Korea
+    dates: Nov. 2014 – Jan. 2016
+    details:
+      - Converted books into braille for the blind.
+
+  - org: Republic of Korea Army, 131 Engineering Battalion
+    role: Radio Operator
+    location: Yeoncheon, Korea
+    dates: May 2012 – Jan. 2014
+    details:
+      - Served 21 months, honorably discharged as a sergeant.
+      - Engaged in landmine detection and removal operations at the Demilitarized Zone, Korea.

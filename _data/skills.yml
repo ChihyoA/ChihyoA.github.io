@@ -1,0 +1,12 @@
+# CV only.
+- name: Relevant Courses
+  items: High Performance Computer Architecture, Interconnection Networks, Advanced Programming Techniques, Machine Learning, Computer Vision
+
+- name: Computer Programming
+  items: Fortran, Python, PyTorch, PyMeep, C++, LLVM, MATLAB, LaTeX, Excel VBA
+
+- name: Device Characterization
+  items: Scanning Electron Microscopy (SEM), Energy Dispersive Spectrometer (EDS), E-beam Lithography (EBL), Temperature-dependent Photoluminescence (PL)
+
+- name: Thin Film Epitaxy
+  items: Molecular Beam Epitaxy (MBE)

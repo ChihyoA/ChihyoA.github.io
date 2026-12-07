@@ -1,0 +1,14 @@
+- role: Web Chair
+  event: Vortex Workshop & Tutorial at MICRO 2025
+  place: Seoul, Korea
+  url: https://vortexgpgpu.github.io/micro2025.html
+
+- role: Organizer
+  event: Vortex Workshop & Tutorial at MICRO 2024
+  place: Austin, TX
+  url: https://vortexgpgpu.github.io/micro2024.html
+
+- role: Organizer
+  event: Vortex Tutorial at MICRO 2023
+  place: Toronto, Canada
+  url: https://vortexgpgpu.github.io/micro2023.html

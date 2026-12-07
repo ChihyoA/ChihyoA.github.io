@@ -1,0 +1,27 @@
+# Used by the homepage and the CV.
+#   gpa, distinction: optional; highlights: optional bullets (CV), shown inline on the homepage.
+
+- school: Georgia Institute of Technology
+  degree: Ph.D. Student in Electrical and Computer Engineering
+  dates: Sep. 2021 – Present
+  location: Atlanta, GA
+  highlights:
+    - Kwanjung Overseas Scholarship
+
+- school: University of Michigan, Ann Arbor
+  degree: Master of Science in Electrical and Computer Engineering
+  gpa: 4.0/4.0
+  dates: Sep. 2018 – Aug. 2020
+  location: Ann Arbor, MI
+
+- school: Sungkyunkwan University
+  degree: Bachelor of Science in Electronic and Electrical Engineering / Business Administration
+  distinction: Valedictorian
+  gpa: 4.47/4.5
+  dates: Mar. 2011 – Aug. 2018
+  location: Seoul, Korea
+
+- school: Queen's University Belfast
+  degree: Exchange Student in Electrical Engineering / Business Administration (7 courses)
+  dates: Jan. 2015 – Feb. 2016
+  location: Belfast, United Kingdom

@@ -1,0 +1,62 @@
+# Profile — used by both the homepage and the CV (cv/build.rb).
+name: Chihyo Ahn
+nickname: Mark
+photo: /assets/images/profile.jpg
+position: Ph.D. Student
+department: Electrical and Computer Engineering
+university: Georgia Institute of Technology
+lab: HPArch Lab
+lab_url: https://hparch.gatech.edu/
+advisor: Prof. Hyesoon Kim
+advisor_url: https://faculty.cc.gatech.edu/~hyesoon/
+location: Atlanta, GA
+
+# Contact line at the top of the CV (the phone number appears only in the CV PDF).
+email: ahnch@gatech.edu
+phone: +1 (734) 882-8935
+website: chihyoa.github.io
+
+# How my name appears in author lists (these get highlighted).
+author_names:
+  - C. H. Ahn
+  - C. Ahn
+
+# Buttons under the name. Leave url empty (or delete the line) to hide one.
+links:
+  - name: Email
+    icon: email
+    url: mailto:ahnch@gatech.edu
+  - name: CV
+    icon: cv
+    url: /assets/CV_Chihyo_Ahn.pdf
+  - name: GitHub
+    icon: github
+    url: https://github.com/chihyoa
+  - name: Google Scholar
+    icon: scholar
+    url: https://scholar.google.com/citations?user=xuqPCSkAAAAJ
+  - name: ORCID
+    icon: orcid
+    url: https://orcid.org/0000-0003-0554-7067
+  - name: LinkedIn
+    icon: linkedin
+    url:
+
+# Shown as chips on the homepage and as "Research Interests" in the CV.
+interests:
+  - Front-end Compilers
+  - Open-Source GPU Architecture
+  - ML Systems for Edge Devices
+  - Hardware-Software Co-optimization
+
+# Short bio for the homepage (Markdown). Keep it high-level; details live in the sections below.
+bio: |
+  I am a Ph.D. student in Electrical and Computer Engineering at Georgia Tech, advised by
+  [Prof. Hyesoon Kim](https://faculty.cc.gatech.edu/~hyesoon/) in the [HPArch Lab](https://hparch.gatech.edu/).
+  My research spans the hardware–software stack, centered on **front-end compilers**,
+  **open-source GPU architectures**, and **ML systems for edge devices**. I am interested in how compilers
+  and system software can make emerging and resource-constrained hardware — from open GPUs to edge–cloud
+  LLM inference — both efficient and easy to program.
+
+  I have also been a research intern at AMD Research, Lawrence Livermore National Laboratory,
+  and the Samsung Austin Research Center.

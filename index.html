@@ -1,15 +1,171 @@
 ---
-layout: single
-title: Chihyo Ahn(Mark)
-author_profile: true
+layout: default
 ---
+{%- comment -%}
+  This page only arranges content. To change what it says, edit the files in _data/ (see README.md).
+{%- endcomment -%}
+{%- assign p = site.data.profile -%}
+{%- assign icons = site.data.icons -%}
 
-I am a Ph.D. student in ECE at Georgia Tech.
-<br>
-<br>
+<section id="about" class="hero">
+  <img class="hero__photo" src="{{ p.photo }}" alt="Portrait of {{ p.name }}" width="200" height="200">
+  <div>
+    <h1 class="hero__name">{{ p.name }}{% if p.nickname %} <span class="hero__nick">({{ p.nickname }})</span>{% endif %}</h1>
+    <p class="hero__role">{{ p.position }}, {{ p.department }}</p>
+    <p class="hero__aff">{{ p.university }} · <a href="{{ p.lab_url }}">{{ p.lab }}</a></p>
+    <div class="hero__links">
+      {%- for l in p.links %}{% if l.url %}
+      {%- assign icon = icons[l.icon] | default: icons.link %}
+      <a class="btn{% if l.icon == 'cv' %} btn--primary{% endif %}" href="{{ l.url }}"{% if l.url contains "https://" %} rel="me noopener"{% endif %}>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icon }}</svg>{{ l.name }}</a>
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>
 
-My primary research interests are Front-end Compiler, GPGPU Architecture, Design Space Exploration, Hardware-
-Software Co-optimization.
-<br>I am also eager to expand my research in many different areas too!
+<section class="bio" aria-label="Bio">
+  {{ p.bio | markdownify }}
+  <ul class="chips" aria-label="Research interests">
+    {%- for t in p.interests %}<li>{{ t }}</li>{% endfor %}
+  </ul>
+</section>
 
+{%- if site.data.news.size > 0 %}
+<section id="news">
+  <h2 class="section-title">News</h2>
+  <ul class="rows news">
+    {%- for n in site.data.news %}
+    <li class="row row--news"><span class="row__aside">{{ n.date }}</span><span class="row__main">{{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
 
+<section id="publications">
+  <h2 class="section-title">Publications</h2>
+  {%- assign groups = "systems|Computer Architecture &amp; Compilers,preprint|Preprints,earlier|Earlier Work: Optoelectronics &amp; Materials" | split: "," %}
+  {%- for g in groups %}
+  {%- assign key = g | split: "|" | first %}
+  {%- assign label = g | split: "|" | last %}
+  <h3 class="subhead">{{ label }}</h3>
+  <ol class="pubs">
+    {%- for pub in site.data.publications %}
+    {%- if key == "preprint" %}{% unless pub.type == "preprint" %}{% continue %}{% endunless %}
+    {%- elsif key == "systems" %}{% if pub.area != "systems" or pub.type == "preprint" %}{% continue %}{% endif %}
+    {%- else %}{% if pub.area != key %}{% continue %}{% endif %}{% endif %}
+    {%- assign authors = pub.authors %}
+    {%- for n in p.author_names %}
+      {%- capture strong %}<span class="me">{{ n }}</span>{% endcapture %}
+      {%- assign authors = authors | replace: n, strong %}
+    {%- endfor %}
+    <li class="pub">
+      <span class="badge badge--{{ pub.type }}">{{ pub.venue }}</span>
+      <div>
+        <p class="pub__title">{{ pub.title }}</p>
+        <p class="pub__authors">{{ authors }}</p>
+        <p class="pub__venue">{{ pub.venue_full }}, {{ pub.year }}{% if pub.note %} <span class="pub__note">{{ pub.note }}</span>{% endif %}</p>
+        {%- if pub.links.size > 0 %}
+        <p class="pub__links">{% for l in pub.links %}<a class="pill" href="{{ l.url }}">{{ l.name }}</a>{% endfor %}</p>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+  {%- endfor %}
+</section>
+
+<section id="experience">
+  <h2 class="section-title">Experience</h2>
+  <h3 class="subhead">Industry &amp; National Lab</h3>
+  {%- for e in site.data.experience.industry %}
+  <article class="entry">
+    <div class="entry__head">
+      <h4 class="entry__title">{{ e.org }}</h4>
+      <span class="entry__date">{{ e.dates }}</span>
+    </div>
+    <div class="entry__head entry__head--sub">
+      <p class="entry__sub">{{ e.role }}{% if e.unit %} · {{ e.unit }}{% endif %}</p>
+      <span class="entry__loc">{{ e.location }}</span>
+    </div>
+    {%- if e.summary %}
+    <p class="entry__summary">{{ e.summary }}</p>
+    {%- endif %}
+  </article>
+  {%- endfor %}
+
+  <h3 class="subhead">Research</h3>
+  <ul class="rows">
+    {%- for e in site.data.experience.research %}
+    <li class="row">
+      <div class="row__main"><strong>{{ e.org }}</strong><span class="row__detail">{{ e.role }}{% if e.advisor %} · Advisor: {{ e.advisor }}{% endif %}</span></div>
+      <div class="row__aside">{{ e.dates }}</div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section id="education">
+  <h2 class="section-title">Education</h2>
+  <ul class="rows">
+    {%- for e in site.data.education %}
+    <li class="row">
+      <div class="row__main"><strong>{{ e.school }}</strong>
+        <span class="row__detail">{{ e.degree }}{% if e.distinction %} · {{ e.distinction }}{% endif %}{% if e.gpa %} · GPA {{ e.gpa }}{% endif %}{% for h in e.highlights %} · {{ h }}{% endfor %}</span></div>
+      <div class="row__aside">{{ e.dates }}<span class="row__detail">{{ e.location }}</span></div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section id="talks">
+  <h2 class="section-title">Talks &amp; Presentations</h2>
+  <ul class="rows">
+    {%- for t in site.data.talks %}
+    {%- assign authors = t.authors %}
+    {%- for n in p.author_names %}
+      {%- capture strong %}<span class="me">{{ n }}</span>{% endcapture %}
+      {%- assign authors = authors | replace: n, strong %}
+    {%- endfor %}
+    <li class="row">
+      <div class="row__main"><strong>{{ t.title }}</strong><span class="row__detail">{{ authors }}</span><span class="row__detail">{{ t.event }}, {{ t.place }}</span></div>
+      <div class="row__aside">{{ t.year }}</div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section id="service">
+  <h2 class="section-title">Service</h2>
+  <ul class="rows">
+    {%- for s in site.data.service %}
+    <li class="row">
+      <div class="row__main"><strong>{{ s.role }}</strong>, {% if s.url %}<a href="{{ s.url }}">{{ s.event }}</a>{% else %}{{ s.event }}{% endif %}</div>
+      <div class="row__aside">{{ s.place }}</div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section id="teaching">
+  <h2 class="section-title">Teaching</h2>
+  <ul class="rows">
+    {%- for t in site.data.teaching %}
+    <li class="row">
+      <div class="row__main"><strong>{{ t.course }}</strong><span class="row__detail">{{ t.role }}, {{ t.school }}</span></div>
+      <div class="row__aside">{{ t.term }}</div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section id="honors">
+  <h2 class="section-title">Honors &amp; Awards</h2>
+  <ul class="rows">
+    {%- for h in site.data.honors %}{% if h.web == false %}{% continue %}{% endif %}
+    <li class="row">
+      <div class="row__main"><strong>{{ h.name }}</strong><span class="row__detail">{{ h.detail }}</span></div>
+      <div class="row__aside">{{ h.when }}</div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

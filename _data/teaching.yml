@@ -1,0 +1,29 @@
+# Used by the homepage (course, role, school, term) and the CV (all fields).
+
+- course: "ECE 2031: Digital Design Laboratory"
+  role: Teaching Assistant
+  school: Georgia Institute of Technology
+  term: Fall 2021
+  dates: Aug. 2021 – Dec. 2021
+  location: Atlanta, GA
+  details:
+    - Assisted students in understanding the implementation of digital circuits during lab sessions and office hours.
+
+- course: "EECS 215: Introduction to Electronic Circuits"
+  role: Teaching Assistant
+  school: University of Michigan
+  term: Winter 2020
+  dates: Jan. 2020 – Apr. 2020
+  location: Ann Arbor, MI
+  details:
+    - Assisted students in understanding circuit properties and conducting experiments during lab sessions and office hours.
+
+- course: Sungkyunkwan University International Summer Semester
+  role: Teaching Assistant
+  school: Sungkyunkwan University
+  term: Summers 2016 & 2018
+  dates: Summers 2016 & 2018
+  location: Seoul, Korea
+  details:
+    - Assisted with two business courses covering daily classes, office hours, and course plan build-up.
+    - Aided foreign exchange students with adjusting to campus life and Korean culture through various activities including welcoming orientation and field trips.
