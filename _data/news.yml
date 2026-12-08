@@ -3,17 +3,17 @@
 - date: Nov. 2026
   text: "**SpecRelay**, which amortizes or avoids network round trips in edge–cloud LLM inference for up to 1.95× throughput, is out on [arXiv](https://arxiv.org/abs/2611.18963)."
 
-- date: Sep. 2026
-  text: "**CuLifter**, which lifts GPU binaries to typed IR, will appear at **MICRO 2026**."
+- date: Nov. 2026
+  text: "**CuLifter**, which lifts GPU binaries to typed IR, was presented at **MICRO 2026** in Athens."
 
 - date: Jun. 2026
   text: "*Toward End-to-End ML Support on Vortex* was presented at the OSCAR workshop @ ISCA 2026."
 
 - date: Jan. 2026
-  text: "**Inside VOLT**, an open-source GPU compiler, was presented at **CC 2026** in Sydney."
+  text: "**Inside VOLT**, the open-source compiler for the **Vortex** GPU, was presented at **CC 2026** in Sydney."
 
 - date: Jan. 2026
-  text: First-author paper **FastTrackGPU** published in [*IEEE Computer Architecture Letters*](https://ieeexplore.ieee.org/document/11455917).
+  text: "First-author paper **FastTrackGPU**, which uses static analysis to pick FPGA soft-GPU configurations orders of magnitude faster than Bayesian optimization, is published in [*IEEE Computer Architecture Letters*](https://ieeexplore.ieee.org/document/11455917)."
 
 - date: Sep. 2025
   text: Joined **AMD Research** (RAD, A2E Team) as a Ph.D. Research Associate through Dec. 2025.
