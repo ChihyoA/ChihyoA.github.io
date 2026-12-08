@@ -1,7 +1,7 @@
 # Homepage "News" section (hidden while empty). Newest first; `text` may use Markdown.
 
 - date: Nov. 2026
-  text: Our edge–cloud LLM inference system, **SpecRelay**, is out on [arXiv](https://arxiv.org/abs/2611.18963).
+  text: "**SpecRelay**, which amortizes or avoids network round trips in edge–cloud LLM inference for up to 1.95× throughput, is out on [arXiv](https://arxiv.org/abs/2611.18963)."
 
 - date: Sep. 2026
   text: "**CuLifter**, which lifts GPU binaries to typed IR, will appear at **MICRO 2026**."
