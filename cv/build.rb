@@ -113,6 +113,11 @@ class CV
     if p['website']
       parts << "\\hrefWithoutArrow{https://#{p['website']}}{\\color{black}{\\footnotesize\\faLink}\\hspace*{0.13cm}#{esc(p['website'])}}"
     end
+    linkedin = Array(p['links']).find { |l| l['icon'] == 'linkedin' && !l['url'].to_s.empty? }
+    if linkedin
+      shown = linkedin['url'].sub(%r{\Ahttps?://(www\.)?}, '').chomp('/')
+      parts << "\\hrefWithoutArrow{#{url(linkedin['url'])}}{\\color{black}{\\footnotesize\\faLinkedin}\\hspace*{0.13cm}#{esc(shown)}}"
+    end
     sep = "%\n        \\kern 0.25 cm%\n        \\AND%\n        \\kern 0.25 cm%\n"
     parts.map { |x| "        \\mbox{#{x}}" }.join(sep) + "%\n"
   end
