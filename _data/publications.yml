@@ -97,6 +97,17 @@
     - name: Paper
       url: https://ieeexplore.ieee.org/document/10596521
 
+- title: "Tailor: Compiling Triton and PyTorch for a Configurable Open GPU"
+  authors: C. Ahn, S. Jeong, H. Kim
+  venue: arXiv 2026
+  venue_full: arXiv preprint
+  year: 2026
+  type: preprint
+  area: systems
+  links:
+    - name: arXiv
+      url: https://arxiv.org/abs/2612.25381
+
 - title: "SpecRelay: Amortize or Avoid the Round Trip in Edge-Cloud Speculative Decoding"
   authors: J. Jain, C. Ahn, Y. Liu, C. Chen, D. N. M. Hoang, A. K. Jaiswal, F. Ilhan, H.-B. Kim, L. Hannah, R. Dixit, M. Cho, Y. C. Lin, H. Kim
   venue: arXiv 2026
