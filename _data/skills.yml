@@ -1,7 +1,7 @@
 # CV only. Most relevant first.
 #   application: false leaves an entry out of the application copy (cv/build.rb --private).
 - name: Computer Programming
-  items: C++, CUDA, Triton, LLVM, PyTorch, Python, Fortran, MATLAB, PyMeep, LaTeX, Excel VBA
+  items: C++, CUDA, Triton, LLVM, PyTorch, Python, Fortran, MATLAB, PyMeep
 
 - name: Relevant Courses
   items: High Performance Computer Architecture, Interconnection Networks, Advanced Programming Techniques, Machine Learning, Computer Vision
