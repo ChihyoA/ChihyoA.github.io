@@ -7,6 +7,7 @@
 #
 # --private merges cv/private.yml (git-ignored; e.g. `phone: ...`) into the profile, so personal
 # details never reach the public repo or the website. The public cv/main.tex is left untouched.
+# It also drops skills marked `application: false` in _data/skills.yml.
 #
 # Compiling uses `tectonic` (or $TECTONIC); falls back to latexmk -pdf if tectonic is missing.
 # Ruby standard library only (works with the macOS system Ruby 2.6 and on GitHub Actions).
@@ -182,6 +183,7 @@ private_build = ARGV.include?('--private')
 if private_build
   abort "error: #{PRIVATE_YML.sub(ROOT + '/', '')} not found (e.g. put `phone: +1 ...` in it)" unless File.exist?(PRIVATE_YML)
   data['profile'] = data['profile'].merge(YAML.load_file(PRIVATE_YML) || {})
+  data['skills'] = data['skills'].reject { |x| x['application'] == false }
 end
 
 cv = CV.new(data)

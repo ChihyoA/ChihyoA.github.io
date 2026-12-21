@@ -35,6 +35,7 @@ ruby cv/build.rb --pdf --private   # application copy with cv/private.yml (e.g. 
 ```
 
 `cv/private.yml` and the private PDF are git-ignored, so they never reach GitHub or the website.
+The application copy also leaves out skills marked `application: false` in `_data/skills.yml`.
 
 `cv/cv.tex.erb` is the LaTeX layout (RenderCV-style); `cv/build.rb` fills it from `_data/`.
 Only the Ruby standard library is used.

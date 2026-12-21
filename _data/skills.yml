@@ -1,12 +1,15 @@
-# CV only.
+# CV only. Most relevant first.
+#   application: false leaves an entry out of the application copy (cv/build.rb --private).
+- name: Computer Programming
+  items: C++, CUDA, Triton, LLVM, PyTorch, Python, Fortran, MATLAB, PyMeep, LaTeX, Excel VBA
+
 - name: Relevant Courses
   items: High Performance Computer Architecture, Interconnection Networks, Advanced Programming Techniques, Machine Learning, Computer Vision
 
-- name: Computer Programming
-  items: Fortran, Python, PyTorch, PyMeep, C++, LLVM, MATLAB, LaTeX, Excel VBA
-
 - name: Device Characterization
   items: Scanning Electron Microscopy (SEM), Energy Dispersive Spectrometer (EDS), E-beam Lithography (EBL), Temperature-dependent Photoluminescence (PL)
+  application: false
 
 - name: Thin Film Epitaxy
   items: Molecular Beam Epitaxy (MBE)
+  application: false
